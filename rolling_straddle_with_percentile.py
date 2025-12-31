@@ -9,7 +9,8 @@ st.set_page_config(page_title="Spread Analysis Dashboard", layout="wide")
 @st.cache_data
 def load_data():
     """Load and cache the Parquet data"""
-    file_path = r"G:\My Drive\Octanom\anup_raj\spread_with_percentile_app\weekly_rolling_fixed_straddle_spread_with_percentile.parquet"
+    # file_path = r"G:\My Drive\Octanom\anup_raj\spread_with_percentile_app\weekly_rolling_fixed_straddle_spread_with_percentile.parquet"
+    file_path = "weekly_rolling_fixed_straddle_spread_with_percentile.parquet"
     df = pd.read_parquet(file_path)
     df['date'] = pd.to_datetime(df['date'])
     df['timestamp'] = pd.to_datetime(df['timestamp'])
@@ -174,4 +175,5 @@ st.download_button(
     data=filtered_df.to_csv(index=False).encode('utf-8'),
     file_name=f'spread_data_dte{selected_dte}_time{selected_time}.csv',
     mime='text/csv'
+
 )
